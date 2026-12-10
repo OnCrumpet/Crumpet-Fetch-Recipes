@@ -9,16 +9,12 @@
     "spotify.com"
   ],
   "version": {
-    "page": "https://repository.spotify.com/pool/non-free/s/spotify-client/",
-    "find": "spotify-client_([0-9.]+)\\.g[0-9a-f]+(?:-[0-9]+)?_amd64\\.deb",
-    "pick": "newest"
+    "page": "https://repository.spotify.com/dists/testing/non-free/binary-amd64/Packages",
+    "find": "Version: 1:([0-9.]+\\.g[0-9a-f]+)"
   },
   "files": [
     {
-      "url": {
-        "page": "https://repository.spotify.com/pool/non-free/s/spotify-client/",
-        "find": "href=\"(spotify-client_{version}\\.g[0-9a-f]+(?:-[0-9]+)?_amd64\\.deb)\""
-      }
+      "url": "https://repository.spotify.com/pool/non-free/s/spotify-client/spotify-client_{version}_amd64.deb"
     }
   ]
 }

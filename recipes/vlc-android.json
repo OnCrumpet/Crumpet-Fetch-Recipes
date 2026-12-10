@@ -10,19 +10,19 @@
     "videolan.org"
   ],
   "version": {
-    "page": "https://get.videolan.org/vlc-android/",
+    "page": "https://download.videolan.org/pub/videolan/vlc-android/",
     "find": "href=\"([0-9.]+)/\"",
     "pick": "newest"
   },
   "files": [
     {
-      "url": "https://get.videolan.org/vlc-android/{version}/VLC-Android-{version}-arm64-v8a.apk"
+      "url": "https://download.videolan.org/pub/videolan/vlc-android/{version}/VLC-Android-{version}-arm64-v8a.apk"
     },
     {
-      "url": "https://get.videolan.org/vlc-android/{version}/VLC-Android-{version}-armeabi-v7a.apk"
+      "url": "https://download.videolan.org/pub/videolan/vlc-android/{version}/VLC-Android-{version}-armeabi-v7a.apk"
     },
     {
-      "url": "https://get.videolan.org/vlc-android/{version}/VLC-Android-{version}-x86_64.apk"
+      "url": "https://download.videolan.org/pub/videolan/vlc-android/{version}/VLC-Android-{version}-x86_64.apk"
     }
   ]
 }
