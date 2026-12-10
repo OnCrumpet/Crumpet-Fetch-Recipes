@@ -1,13 +1,13 @@
-# Bilby recipes
+# Crumpet Fetch recipes
 
-[Bilby](https://github.com/AndrewGBest/Bilby) is an app store that only shows what
+[Crumpet Store](https://github.com/OnCrumpet/Crumpet-Store) is an app store that only shows what
 runs on the device. Some apps are on no store: their maker puts a download on a
-website and that is all. A **recipe** tells Bilby how to get such an app, so that it
+website and that is all. A **recipe** tells Crumpet Store how to get such an app, so that it
 can be searched for, installed and updated like any other.
 
 This repository is where recipes are shared. Each is one small file in
-[`recipes/`](recipes). Every Bilby fetches the list published from here, so a recipe
-added or mended here reaches people without a new version of Bilby.
+[`recipes/`](recipes). Every copy of Crumpet Store fetches the list published from here, so a recipe
+added or mended here reaches people without a new version of Crumpet Store.
 
 ## What a recipe is
 
@@ -35,24 +35,24 @@ from a JSON answer. It cannot run anything, and it cannot read or download from 
 host but the ones it names.
 
 The whole format is in
-[Bilby's docs/RECIPES.md](https://github.com/AndrewGBest/Bilby/blob/main/docs/RECIPES.md).
+[Crumpet Fetch's docs/RECIPES.md](https://github.com/OnCrumpet/Crumpet-Fetch/blob/main/docs/RECIPES.md).
 
 ## Adding or mending a recipe
 
 1. Write `recipes/<id>.json`. An existing recipe that looks things up the same way is
    the quickest start: `zoom.json` follows "latest" links, `vivaldi.json` reads a
    page, `cursor.json` and `signal-android.json` read JSON.
-2. Try it with Bilby's command-line program:
+2. Try it with Crumpet Fetch's command-line program:
 
    ```sh
-   bilby-cli recipe check recipes/<id>.json
+   crumpet-fetch recipe check recipes/<id>.json
    ```
 
    It downloads nothing. It prints the version and the files it found, and what it
    could not find and why. To use the recipe on your own device before sharing it,
-   copy it into the `recipes` folder of Bilby's settings folder
-   (`~/.config/bilby/recipes/` on Linux).
-3. Open a pull request. `bilby-cli recipe share recipes/<id>.json` prints an address
+   copy it into the `recipes` folder of Crumpet's settings folder
+   (`~/.config/crumpet/recipes/` on Linux).
+3. Open a pull request. `crumpet-fetch recipe share recipes/<id>.json` prints an address
    that opens one with the file filled in.
 
 The checks here follow every recipe against the real website on each pull request.
@@ -66,14 +66,14 @@ The checks here follow every recipe against the real website on each pull reques
 - **The maker gives the app away or sells it there.** No cracked, repacked or
   modified builds, and nothing whose maker forbids fetching it this way.
 - **It adds something.** An app that publishes its files as releases on GitHub,
-  GitLab or Codeberg is found there already and needs no recipe. Where a store Bilby
+  GitLab or Codeberg is found there already and needs no recipe. Where a store that Crumpet Store
   reads has the app too, a recipe is still welcome when the maker's own package is
   what people ask for: the maker's `.deb` beside someone else's Flatpak, or an APK
   from the maker's website for phones without Google Play.
 - **One recipe, one app, one version.** Where an app's phone and computer versions
   are numbered apart, each gets a recipe (`vivaldi`, `vivaldi-android`).
 - **The summary is one plain sentence** saying what the app is for, without praise.
-- **A checksum where the maker publishes one.** Bilby then refuses a download that
+- **A checksum where the maker publishes one.** Crumpet Store then refuses a download that
   does not match.
 
 ## When a website changes
@@ -85,8 +85,8 @@ a pull request like any other.
 ## How the list is published
 
 On every change to `main`, the recipes are put together as one file, `index.json`,
-on the [`published`](../../tree/published) branch. That file is what Bilby fetches.
-Each release of Bilby also carries the list as it stood that day, for a first start
+on the [`published`](../../tree/published) branch. That file is what Crumpet Store fetches.
+Each release of Crumpet Store also carries the list as it stood that day, for a first start
 with no internet.
 
 ## Licence
