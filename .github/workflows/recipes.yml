@@ -28,7 +28,7 @@ jobs:
       contents: write
       issues: write
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       # Crumpet Fetch's own command does the reading, so that what is checked here is
       # exactly what a device will do.
@@ -39,6 +39,9 @@ jobs:
           dir="$RUNNER_TEMP/fetch"
           mkdir -p "$dir"
           gh release download --repo OnCrumpet/Crumpet-Fetch --pattern 'crumpet-fetch-v*-x86_64-unknown-linux-gnu.tar.gz' --dir "$dir"
+          # Only what Crumpet Fetch's own release workflow built is run here: this job
+          # writes the list every copy reads.
+          gh attestation verify "$dir"/*.tar.gz --repo OnCrumpet/Crumpet-Fetch
           tar -xzf "$dir"/*.tar.gz -C "$dir" --strip-components=1
           tool="$dir/crumpet-fetch"
           "$tool" --version
