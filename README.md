@@ -75,6 +75,13 @@ The checks here follow every recipe against the real website on each pull reques
 - **The summary is one plain sentence** saying what the app is for, without praise.
 - **A checksum where the maker publishes one.** Crumpet Store then refuses a download that
   does not match.
+- **A software source is said.** A maker's package that sets up the maker's own
+  software source when it is installed (Chrome's adds `dl.google.com`) says so with
+  `"adds_source"` on that file, one of the recipe's hosts. Crumpet Market asks the
+  person first, and does not install a package that sets one up unannounced. A pull
+  request that adds or changes it is looked at with particular care, as one that
+  changes `hosts` is: from then on the person's system trusts that place for its
+  updates.
 
 ## When a website changes
 

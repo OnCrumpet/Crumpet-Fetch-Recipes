@@ -7,21 +7,33 @@
   "homepage": "https://www.google.com/chrome/",
   "icon": "https://www.google.com/chrome/static/images/favicons/favicon-96x96.png",
   "hosts": [
-    "google.com",
-    "versionhistory.googleapis.com"
+    "google.com"
   ],
   "version": {
-    "json": "https://versionhistory.googleapis.com/v1/chrome/platforms/linux/channels/stable/versions?pageSize=1",
-    "at": "versions.0.version"
+    "page": "https://dl.google.com/linux/chrome/deb/dists/stable/main/binary-amd64/Packages",
+    "find": "Package: google-chrome-stable\\nVersion: ([0-9.]+)-1\\n"
   },
   "files": [
     {
-      "name": "google-chrome-stable_{version}_amd64.deb",
-      "url": "https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb"
+      "url": "https://dl.google.com/linux/chrome/deb/pool/main/g/google-chrome-stable/google-chrome-stable_{version}-1_amd64.deb",
+      "sha256": {
+        "page": "https://dl.google.com/linux/chrome/deb/dists/stable/main/binary-amd64/Packages",
+        "find": "google-chrome-stable_{version}-1_amd64\\.deb\\nSize: [0-9]+\\nSHA256: ([0-9a-f]{64})"
+      },
+      "adds_source": "dl.google.com"
+    },
+    {
+      "url": "https://dl.google.com/linux/chrome/deb/pool/main/g/google-chrome-stable/google-chrome-stable_{version}-1_arm64.deb",
+      "sha256": {
+        "page": "https://dl.google.com/linux/chrome/deb/dists/stable/main/binary-arm64/Packages",
+        "find": "google-chrome-stable_{version}-1_arm64\\.deb\\nSize: [0-9]+\\nSHA256: ([0-9a-f]{64})"
+      },
+      "adds_source": "dl.google.com"
     },
     {
       "name": "google-chrome-stable-{version}.x86_64.rpm",
-      "url": "https://dl.google.com/linux/direct/google-chrome-stable_current_x86_64.rpm"
+      "url": "https://dl.google.com/linux/direct/google-chrome-stable_current_x86_64.rpm",
+      "adds_source": "dl.google.com"
     }
   ]
 }
