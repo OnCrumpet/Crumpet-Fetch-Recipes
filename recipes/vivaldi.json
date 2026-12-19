@@ -15,16 +15,20 @@
   },
   "files": [
     {
-      "url": "https://downloads.vivaldi.com/stable/vivaldi-stable_{version}-1_amd64.deb"
+      "url": "https://downloads.vivaldi.com/stable/vivaldi-stable_{version}-1_amd64.deb",
+      "adds_source": "repo.vivaldi.com"
     },
     {
-      "url": "https://downloads.vivaldi.com/stable/vivaldi-stable_{version}-1_arm64.deb"
+      "url": "https://downloads.vivaldi.com/stable/vivaldi-stable_{version}-1_arm64.deb",
+      "adds_source": "repo.vivaldi.com"
     },
     {
-      "url": "https://downloads.vivaldi.com/stable/vivaldi-stable-{version}-1.x86_64.rpm"
+      "url": "https://downloads.vivaldi.com/stable/vivaldi-stable-{version}-1.x86_64.rpm",
+      "adds_source": "repo.vivaldi.com"
     },
     {
-      "url": "https://downloads.vivaldi.com/stable/vivaldi-stable-{version}-1.aarch64.rpm"
+      "url": "https://downloads.vivaldi.com/stable/vivaldi-stable-{version}-1.aarch64.rpm",
+      "adds_source": "repo.vivaldi.com"
     }
   ]
 }

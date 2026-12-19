@@ -15,7 +15,8 @@
   },
   "files": [
     {
-      "url": "https://linux.dropbox.com/packages/ubuntu/dropbox_{version}_amd64.deb"
+      "url": "https://linux.dropbox.com/packages/ubuntu/dropbox_{version}_amd64.deb",
+      "adds_source": "linux.dropbox.com"
     }
   ]
 }

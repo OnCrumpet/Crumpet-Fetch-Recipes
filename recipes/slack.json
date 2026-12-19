@@ -7,7 +7,8 @@
   "homepage": "https://slack.com/downloads/linux",
   "hosts": [
     "slack.com",
-    "slack-edge.com"
+    "slack-edge.com",
+    "packagecloud.io"
   ],
   "version": {
     "json": "https://slack.com/api/desktop.latestRelease?arch=x64&variant=deb",
@@ -18,13 +19,15 @@
       "url": {
         "json": "https://slack.com/api/desktop.latestRelease?arch=x64&variant=deb",
         "at": "download_url"
-      }
+      },
+      "adds_source": "packagecloud.io"
     },
     {
       "url": {
         "json": "https://slack.com/api/desktop.latestRelease?arch=x64&variant=rpm",
         "at": "download_url"
-      }
+      },
+      "adds_source": "packagecloud.io"
     }
   ]
 }

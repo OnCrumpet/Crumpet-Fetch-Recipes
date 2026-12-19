@@ -15,7 +15,8 @@
   },
   "files": [
     {
-      "url": "https://repo.steampowered.com/steam/archive/stable/steam-launcher_{version}_all.deb"
+      "url": "https://repo.steampowered.com/steam/archive/stable/steam-launcher_{version}_all.deb",
+      "adds_source": "repo.steampowered.com"
     }
   ]
 }

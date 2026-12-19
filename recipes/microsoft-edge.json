@@ -15,10 +15,12 @@
   },
   "files": [
     {
-      "url": "https://packages.microsoft.com/repos/edge/pool/main/m/microsoft-edge-stable/microsoft-edge-stable_{version}-1_amd64.deb"
+      "url": "https://packages.microsoft.com/repos/edge/pool/main/m/microsoft-edge-stable/microsoft-edge-stable_{version}-1_amd64.deb",
+      "adds_source": "packages.microsoft.com"
     },
     {
-      "url": "https://packages.microsoft.com/yumrepos/edge/Packages/m/microsoft-edge-stable-{version}-1.x86_64.rpm"
+      "url": "https://packages.microsoft.com/yumrepos/edge/Packages/m/microsoft-edge-stable-{version}-1.x86_64.rpm",
+      "adds_source": "packages.microsoft.com"
     }
   ]
 }

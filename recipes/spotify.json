@@ -14,7 +14,8 @@
   },
   "files": [
     {
-      "url": "https://repository.spotify.com/pool/non-free/s/spotify-client/spotify-client_{version}_amd64.deb"
+      "url": "https://repository.spotify.com/pool/non-free/s/spotify-client/spotify-client_{version}_amd64.deb",
+      "adds_source": "repository.spotify.com"
     }
   ]
 }

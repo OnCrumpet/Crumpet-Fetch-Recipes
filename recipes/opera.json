@@ -15,10 +15,12 @@
   },
   "files": [
     {
-      "url": "https://get.opera.com/pub/opera/desktop/{version}/linux/opera-stable_{version}_amd64.deb"
+      "url": "https://get.opera.com/pub/opera/desktop/{version}/linux/opera-stable_{version}_amd64.deb",
+      "adds_source": "deb.opera.com"
     },
     {
-      "url": "https://get.opera.com/pub/opera/desktop/{version}/linux/opera-stable_{version}_amd64.rpm"
+      "url": "https://get.opera.com/pub/opera/desktop/{version}/linux/opera-stable_{version}_amd64.rpm",
+      "adds_source": "deb.opera.com"
     }
   ]
 }
