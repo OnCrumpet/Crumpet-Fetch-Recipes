@@ -55,6 +55,13 @@ The whole format is in
 3. Open a pull request. `crumpet-fetch recipe share recipes/<id>.json` prints an address
    that opens one with the file filled in.
 
+The checks on a pull request also read the lists with every supported release of
+Crumpet Fetch (see below). To run them first, with Python and Rust installed:
+
+```sh
+python3 scripts/lists.py recipes lists && scripts/readers.sh lists
+```
+
 The checks here follow every recipe against the real website on each pull request.
 
 ## What is accepted
@@ -91,10 +98,39 @@ a pull request like any other.
 
 ## How the list is published
 
-On every change to `main`, the recipes are put together as one file, `index.json`,
-on the [`published`](../../tree/published) branch. That file is what Crumpet Store fetches.
-Each release of Crumpet Store also carries the list as it stood that day, for a first start
-with no internet.
+On every change to `main`, the recipes are put together (by `scripts/lists.py`) as
+two files on the [`published`](../../tree/published) branch:
+
+- `index-v2.json`, which Crumpet Fetch reads from 0.11 on: every recipe file as it is
+  written;
+- `index.json`, which the releases before 0.11 read: for each recipe only the copy
+  for them. It keeps its form for as long as those releases are supported.
+
+Each release also carries the list as it stood that day, for a first start with no
+internet.
+
+## Recipes for newer versions
+
+Many copies of Crumpet Market never update themselves, so a recipe changed to use
+something only a newer Crumpet Fetch reads must not take the app away from older
+ones. Such a recipe gets a second file beside the first, `<id>@<word>.json`, and each
+says which versions of Crumpet Fetch it is for, without overlapping:
+
+```text
+"fetch": "<0.12.0"      in google-chrome.json
+"fetch": ">=0.12.0"     in google-chrome@0.12.json
+```
+
+Each copy of Crumpet Fetch uses the one for it. A recipe with no `fetch` is for every
+version.
+
+Before anything is published, every supported release reads the lists with its own
+code, built from its tag (`scripts/readers.sh`), and a change that any of them would
+refuse, where it is meant for that release, fails. The releases supported are the
+latest two minor versions of Crumpet Fetch, every release of each (now 0.10.0 and
+0.10.1), and its `main`. A list only releases outside that window read is frozen,
+and left where it is. The whole promise is in
+[Crumpet Fetch's docs/VERSIONING.md](https://github.com/OnCrumpet/Crumpet-Fetch/blob/main/docs/VERSIONING.md).
 
 ## Licence
 

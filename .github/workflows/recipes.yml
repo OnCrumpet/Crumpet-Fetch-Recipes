@@ -1,8 +1,10 @@
-# Follows every recipe against the real websites, and publishes them as the one list
-# that Crumpet Fetch reads.
+# Follows every recipe against the real websites, and publishes them as the lists
+# Crumpet Fetch reads: index-v2.json from 0.11 on, index.json for the releases
+# before (see Crumpet Fetch's docs/VERSIONING.md).
 #
-# * A pull request: is each recipe well formed, and does it find its app?
-# * A change to main: publish the list, then check as above.
+# * A pull request: does every supported release of Crumpet Fetch read what is
+#   meant for it, and does each recipe find its app?
+# * A change to main: the same, and publish the lists between the two.
 # * Once a day: check, and open an issue naming the recipes that stopped working.
 name: Recipes
 
@@ -30,6 +32,22 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
+      # A misnamed file, two copies of a recipe for one version, or a range that
+      # cannot be read stops here, before anything is built or published.
+      - name: Put the lists together
+        run: python3 scripts/lists.py recipes "$RUNNER_TEMP/lists"
+
+      # Each supported release of Crumpet Fetch reads the lists with its own code,
+      # built from its tag: nothing one of them reads may be refused by it. Which
+      # releases is in scripts/readers.sh.
+      - name: Read them as every supported release does
+        env:
+          WORK: ${{ runner.temp }}/readers
+        run: |
+          rustup update --no-self-update stable
+          rustup default stable
+          scripts/readers.sh "$RUNNER_TEMP/lists"
+
       # Crumpet Fetch's own command does the reading, so that what is checked here is
       # exactly what a device will do.
       - name: Fetch crumpet-fetch from its newest release
@@ -46,11 +64,7 @@ jobs:
           tool="$dir/crumpet-fetch"
           "$tool" --version
           echo "FETCH=$tool" >> "$GITHUB_ENV"
-
-      # Well formed, each named after its id, and none twice. A broken file stops
-      # here, before anything is published.
-      - name: Put the list together
-        run: '"$FETCH" recipe index recipes "$RUNNER_TEMP/index.json"'
+          echo "FETCH_VERSION=$("$tool" --version | awk '{ print $2 }')" >> "$GITHUB_ENV"
 
       - name: Publish the list
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
@@ -58,19 +72,23 @@ jobs:
           work="$RUNNER_TEMP/published"
           mkdir -p "$work" && cd "$work"
           git init -q -b published
-          cp "$RUNNER_TEMP/index.json" index.json
-          printf '%s\n' "The list Crumpet Fetch reads, put together from the recipes on main at $GITHUB_SHA. Do not edit it here." > README.md
-          git add index.json README.md
+          cp "$RUNNER_TEMP/lists/index.json" "$RUNNER_TEMP/lists/index-v2.json" .
+          printf '%s\n' "The lists Crumpet Fetch reads, put together from the recipes on main at $GITHUB_SHA: index-v2.json from 0.11 on, index.json before. Do not edit them here." > README.md
+          git add index.json index-v2.json README.md
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
             commit -q -m "The recipes as of $GITHUB_SHA"
           # One commit, replaced each time: the branch is an output, not a history.
           git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" published
 
+      # The copy of each recipe for the newest release, as that release follows it.
+      # [A copy only for a version newer than the newest release is not followed
+      # here until that version is out.]
       - name: Follow every recipe against the real websites
         id: follow
         run: |
           set -o pipefail
-          "$FETCH" recipe check recipes/*.json 2>&1 | tee "$RUNNER_TEMP/check.txt"
+          python3 scripts/lists.py recipes "$RUNNER_TEMP/follow" --for "$FETCH_VERSION"
+          "$FETCH" recipe check "$RUNNER_TEMP/follow"/*.json 2>&1 | tee "$RUNNER_TEMP/check.txt"
 
       # Only the daily run opens an issue: a pull request shows its own failure.
       - name: Say which recipes stopped working
