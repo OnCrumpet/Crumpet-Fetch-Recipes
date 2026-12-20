@@ -151,7 +151,11 @@ def main():
     if wrong:
         raise SystemExit(f"{len(wrong)} problem(s): nothing was put together")
     newer = {"format": 2, "recipes": [entry for _, _, _, entry in entries]}
-    before = {"format": 1, "recipes": [older[recipe_id] for recipe_id in sorted(older)]}
+    # In the order those releases put it together themselves, by file name
+    # (`mullvad-vpn-android.json` before `mullvad-vpn.json`), so that the file they
+    # read changes only where a recipe does.
+    by_file = sorted(older, key=lambda recipe_id: recipe_id + ".json")
+    before = {"format": 1, "recipes": [older[recipe_id] for recipe_id in by_file]}
     write(os.path.join(out, "index-v2.json"), json.dumps(newer, ensure_ascii=False, indent=2) + "\n")
     write(os.path.join(out, "index.json"), json.dumps(before, ensure_ascii=False, indent=2) + "\n")
     print(f"index-v2.json: {len(newer['recipes'])} entries; index.json: {len(before['recipes'])}, for {', '.join(BEFORE)}")
