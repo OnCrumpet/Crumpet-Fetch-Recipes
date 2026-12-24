@@ -1,11 +1,17 @@
 # Follows every recipe against the real websites, and publishes them as the lists
-# Crumpet Fetch reads: index-v2.json from 0.11 on, index.json for the releases
+# Crumpet Fetch reads: index-v2.json from 0.10.2 on, index.json for the releases
 # before (see Crumpet Fetch's docs/VERSIONING.md).
 #
 # * A pull request: does every supported release of Crumpet Fetch read what is
 #   meant for it, and does each recipe find its app?
-# * A change to main: the same, and publish the lists between the two.
-# * Once a day: check, and open an issue naming the recipes that stopped working.
+# * A change to main: the same, and publish the lists once every release reads them.
+# * Once a day, or started by hand: the same as a change to main, so that a run it took
+#   the place of is made up for. The daily one opens an issue naming the recipes that
+#   stopped working.
+#
+# Reading the lists runs more than a hundred of other people's libraries, so it is done where
+# nothing can be written. What writes is in jobs of their own, each on a machine of its
+# own that runs nothing but this repository's scripts and what GitHub puts there.
 name: Recipes
 
 on:
@@ -24,13 +30,12 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  recipes:
+  read:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
-      issues: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       # A misnamed file, two copies of a recipe for one version, or a range that
       # cannot be read stops here, before anything is built or published.
@@ -48,6 +53,44 @@ jobs:
           rustup default stable
           scripts/readers.sh "$RUNNER_TEMP/lists"
 
+  publish:
+    needs: read
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Put together again from the same commit: nothing the reading job made is taken.
+      - name: Put the lists together
+        run: python3 scripts/lists.py recipes "$RUNNER_TEMP/lists"
+
+      - name: Publish the list
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          work="$RUNNER_TEMP/published"
+          mkdir -p "$work" && cd "$work"
+          git init -q -b published
+          cp "$RUNNER_TEMP/lists/index.json" "$RUNNER_TEMP/lists/index-v2.json" .
+          printf '%s\n' "The lists Crumpet Fetch reads, put together from the recipes on main at $GITHUB_SHA: index-v2.json from 0.10.2 on, index.json before. Do not edit them here." > README.md
+          git add index.json index-v2.json README.md
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "The recipes as of $GITHUB_SHA"
+          # One commit, replaced each time: the branch is an output, not a history.
+          git push -q --force "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY" published
+
+  follow:
+    needs: read
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
       # Crumpet Fetch's own command does the reading, so that what is checked here is
       # exactly what a device will do.
       - name: Fetch crumpet-fetch from its newest release
@@ -57,28 +100,13 @@ jobs:
           dir="$RUNNER_TEMP/fetch"
           mkdir -p "$dir"
           gh release download --repo OnCrumpet/Crumpet-Fetch --pattern 'crumpet-fetch-v*-x86_64-unknown-linux-gnu.tar.gz' --dir "$dir"
-          # Only what Crumpet Fetch's own release workflow built is run here: this job
-          # writes the list every copy reads.
+          # Only what Crumpet Fetch's own release workflow built is run here.
           gh attestation verify "$dir"/*.tar.gz --repo OnCrumpet/Crumpet-Fetch
           tar -xzf "$dir"/*.tar.gz -C "$dir" --strip-components=1
           tool="$dir/crumpet-fetch"
           "$tool" --version
           echo "FETCH=$tool" >> "$GITHUB_ENV"
           echo "FETCH_VERSION=$("$tool" --version | awk '{ print $2 }')" >> "$GITHUB_ENV"
-
-      - name: Publish the list
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        run: |
-          work="$RUNNER_TEMP/published"
-          mkdir -p "$work" && cd "$work"
-          git init -q -b published
-          cp "$RUNNER_TEMP/lists/index.json" "$RUNNER_TEMP/lists/index-v2.json" .
-          printf '%s\n' "The lists Crumpet Fetch reads, put together from the recipes on main at $GITHUB_SHA: index-v2.json from 0.11 on, index.json before. Do not edit them here." > README.md
-          git add index.json index-v2.json README.md
-          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-            commit -q -m "The recipes as of $GITHUB_SHA"
-          # One commit, replaced each time: the branch is an output, not a history.
-          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" published
 
       # The copy of each recipe for the newest release, as that release follows it.
       # [A copy only for a version newer than the newest release is not followed
@@ -90,9 +118,27 @@ jobs:
           python3 scripts/lists.py recipes "$RUNNER_TEMP/follow" --for "$FETCH_VERSION"
           "$FETCH" recipe check "$RUNNER_TEMP/follow"/*.json 2>&1 | tee "$RUNNER_TEMP/check.txt"
 
-      # Only the daily run opens an issue: a pull request shows its own failure.
+      - name: Keep what was found
+        if: failure() && steps.follow.outcome == 'failure'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: check
+          path: ${{ runner.temp }}/check.txt
+
+  # Only the daily run opens an issue: a pull request shows its own failure.
+  tell:
+    needs: follow
+    if: failure() && needs.follow.result == 'failure' && github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: check
+          path: ${{ runner.temp }}/check
+
       - name: Say which recipes stopped working
-        if: failure() && steps.follow.conclusion == 'failure' && github.event_name == 'schedule'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -100,7 +146,7 @@ jobs:
             echo "The daily check could not follow these recipes. Their websites have probably changed."
             echo
             echo '```'
-            grep -A3 '^✗' "$RUNNER_TEMP/check.txt" | head -c 6000
+            grep -A3 '^✗' "$RUNNER_TEMP/check/check.txt" | head -c 6000
             echo '```'
             echo
             echo "Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
