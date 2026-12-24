@@ -8,7 +8,7 @@
   "license": "GPL-2.0-or-later",
   "category": "Operating systems",
   "hosts": ["linuxmint.com"],
-  "version": { "page": "https://www.linuxmint.com/download.php", "find": "Linux Mint ([0-9]+\\.[0-9]+)" },
+  "version": { "page": "https://www.linuxmint.com/download.php", "find": "Linux Mint ([0-9]+(?:\\.[0-9]+)?)" },
   "files": [
     { "url": "https://www.linuxmint.com/torrents/linuxmint-{version}-cinnamon-64bit.iso.torrent" }
   ]
