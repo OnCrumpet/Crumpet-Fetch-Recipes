@@ -1,4 +1,4 @@
-//! Reads the published lists as a Crumpet Fetch with versioned lists (0.11 on, and
+//! Reads the published lists as a Crumpet Fetch with versioned lists (0.10.2 on, and
 //! `main`) does, with that copy's own code, and says what it would refuse.
 //! `scripts/readers.sh` copies this into a checkout of such a copy as an example.
 //!

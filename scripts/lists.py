@@ -6,11 +6,11 @@
 
 Two lists are published (see Crumpet Fetch's docs/VERSIONING.md):
 
-* `index-v2.json`, read from Crumpet Fetch 0.11 on: every recipe file as it is
+* `index-v2.json`, read from Crumpet Fetch 0.10.2 on: every recipe file as it is
   written. A recipe may have copies for different versions of Crumpet Fetch, each
   saying which with `"fetch"` (`tide.json` and `tide@0.12.json`); each reader takes
   the one for it.
-* `index.json`, read by the releases before 0.11 (BEFORE), which know nothing of
+* `index.json`, read by the releases before 0.10.2 (BEFORE), which know nothing of
   `"fetch"` and take the first entry of an id they can read: for each id only the
   copy for every one of them, without `"fetch"`.
 
@@ -134,7 +134,7 @@ def main():
             write(os.path.join(out, recipe_id + ".json"), json.dumps(entry, ensure_ascii=False, indent=2) + "\n")
         print(f"{len(chosen)} recipes for Crumpet Fetch {at}")
         return
-    # What releases before 0.11 read: one copy of each id, for every one of them alike,
+    # What releases before 0.10.2 read: one copy of each id, for every one of them alike,
     # since they cannot tell themselves apart by it.
     older = {}
     for name, recipe_id, rule, entry in entries:

@@ -101,9 +101,9 @@ a pull request like any other.
 On every change to `main`, the recipes are put together (by `scripts/lists.py`) as
 two files on the [`published`](../../tree/published) branch:
 
-- `index-v2.json`, which Crumpet Fetch reads from 0.11 on: every recipe file as it is
+- `index-v2.json`, which Crumpet Fetch reads from 0.10.2 on: every recipe file as it is
   written;
-- `index.json`, which the releases before 0.11 read: for each recipe only the copy
+- `index.json`, which the releases before 0.10.2 read: for each recipe only the copy
   for them. It keeps its form for as long as those releases are supported.
 
 Each release also carries the list as it stood that day, for a first start with no
@@ -127,8 +127,8 @@ version.
 Before anything is published, every supported release reads the lists with its own
 code, built from its tag (`scripts/readers.sh`), and a change that any of them would
 refuse, where it is meant for that release, fails. The releases supported are the
-latest two minor versions of Crumpet Fetch, every release of each (now 0.10.0 and
-0.10.1), and its `main`. A list only releases outside that window read is frozen,
+latest two minor versions of Crumpet Fetch, every release of each (now every
+0.10), and its `main`. A list only releases outside that window read is frozen,
 and left where it is. The whole promise is in
 [Crumpet Fetch's docs/VERSIONING.md](https://github.com/OnCrumpet/Crumpet-Fetch/blob/main/docs/VERSIONING.md).
 

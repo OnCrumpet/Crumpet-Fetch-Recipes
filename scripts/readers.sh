@@ -7,7 +7,8 @@
 #     python3 scripts/lists.py recipes lists && scripts/readers.sh lists
 #
 # What is supported is in Crumpet Fetch's docs/VERSIONING.md: the latest two minor
-# versions, every release of each, and main. Keep READERS to that. A release
+# versions, every release of each, and main. Keep READERS to that: a new release of
+# Crumpet Fetch is added here when it is out. A release
 # before versioned lists reads index.json (`v1`), one after reads index-v2.json
 # (`v2`).
 #
@@ -16,7 +17,8 @@
 # WORK        where the checkouts and their build go (default: .readers)
 set -eu
 
-READERS="v0.10.0:v1 v0.10.1:v1 main:v2"
+READERS="v0.10.0:v1 v0.10.1:v1
+  v0.10.2:v2 v0.10.3:v2 v0.10.5:v2 v0.10.6:v2 v0.10.7:v2 v0.10.8:v2 main:v2"
 
 lists=${1:?usage: scripts/readers.sh <folder with index.json and index-v2.json>}
 here=$(cd "$(dirname "$0")" && pwd)
