@@ -59,7 +59,7 @@ The checks on a pull request also read the lists with every supported release of
 Crumpet Fetch (see below). To run them first, with Python and Rust installed:
 
 ```sh
-python3 scripts/lists.py recipes lists && scripts/readers.sh lists
+python3 scripts/lists.py recipes lists && python3 scripts/tests.py tests lists && scripts/readers.sh lists
 ```
 
 The checks here follow every recipe against the real website on each pull request.
@@ -109,6 +109,46 @@ two files on the [`published`](../../tree/published) branch:
 Each release also carries the list as it stood that day, for a first start with no
 internet.
 
+Beside them lies `tested.json`, the tests below, put together by `scripts/tests.py`.
+
+## Tests of apps
+
+[`tests/`](tests) holds what Crumpet's own testers found when they tried an app: which
+one, from which source, its version, on what device and system, the day, how it went,
+and whether a person or an AI did it. Crumpet Market shows it on the app's tile and page
+("Tested on Fedora Linux", "Did not work in our test"), and it counts a little in a
+search. It is a trial of one copy on one device, and says no more than that.
+
+A test is done like this, and otherwise not written down:
+
+1. Install the app from the source the test names, on a system with nothing else changed
+   for it: with Crumpet Market, or with what Crumpet Market would run (`flatpak install`,
+   `winget install`, `adb install`).
+2. Open it from the app menu, and do the thing it is for: load a page, play a file, write
+   and save a note.
+3. Close it, open it again, and see that it still does.
+4. Write down the version the app says it is, or its package:
+
+   ```sh
+   crumpet-fetch --as linux-x64-fedora tested new flathub:org.example.Notes \
+     1.4.0 "Fedora Linux 43" works ai virtual
+   ```
+
+   `works` is for all three steps with nothing in the way. `works-with-notes` is for an app
+   that works with something to know, and `fails` for one that does not get through them;
+   both need a line that says what happened. A failure is tried twice before it is
+   written down, and is kept like any other test.
+
+`crumpet-fetch tested check tests/*.json` says whether a file is in shape. (Both commands
+come with the first Crumpet Fetch after 0.11.0.)
+
+- **A test is written once.** Once it is out, the checks refuse a change to it, and taking it away. One
+  found to be wrong gets `"withdrawn"` with the reason, and then counts for nothing.
+- **Nobody can pay for a test**, choose what is tested, or have a result changed. A maker
+  who mended what failed is welcome to say so, and it is tried again.
+- **An AI's test says so**, and so does one on a virtual machine: a graphics card, a
+  touch screen or a remote control was then not part of it.
+
 ## Recipes for newer versions
 
 Many copies of Crumpet Market never update themselves, so a recipe changed to use
@@ -134,6 +174,7 @@ and left where it is. The whole promise is in
 
 ## Licence
 
-The recipes are facts about where software is published, and are given to the public
+The recipes are facts about where software is published, the tests are what was seen when
+trying it, and both are given to the public
 domain under [CC0 1.0](LICENSE). The apps they lead to belong to their makers and
 come under their makers' own terms.
