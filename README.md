@@ -125,7 +125,8 @@ A test is done like this, and otherwise not written down:
    for it: with Crumpet Market, or with what Crumpet Market would run (`flatpak install`,
    `winget install`, `adb install`).
 2. Open it from the app menu, and do the thing it is for: load a page, play a file, write
-   and save a note.
+   and save a note. Where the system has a copy of its own, see which of the two opened:
+   only the one from the source counts.
 3. Close it, open it again, and see that it still does.
 4. Write down the version the app says it is, or its package:
 

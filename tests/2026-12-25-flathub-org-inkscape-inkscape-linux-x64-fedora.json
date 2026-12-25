@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "id": "2026-12-25-flathub-org-inkscape-inkscape-linux-x64-fedora",
+  "app": "flathub:org.inkscape.Inkscape",
+  "name": "Inkscape",
+  "version": "1.4.4",
+  "device": "linux-x64-fedora",
+  "system": "Fedora Linux 45",
+  "machine": "virtual",
+  "by": "ai",
+  "date": "2026-12-25",
+  "result": "works"
+}
