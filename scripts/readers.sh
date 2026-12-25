@@ -18,7 +18,8 @@
 set -eu
 
 READERS="v0.10.0:v1 v0.10.1:v1
-  v0.10.2:v2 v0.10.3:v2 v0.10.5:v2 v0.10.6:v2 v0.10.7:v2 v0.10.8:v2 main:v2"
+  v0.10.2:v2 v0.10.3:v2 v0.10.5:v2 v0.10.6:v2 v0.10.7:v2 v0.10.8:v2
+  v0.11.0:v2 main:v2"
 
 lists=${1:?usage: scripts/readers.sh <folder with index.json and index-v2.json>}
 here=$(cd "$(dirname "$0")" && pwd)
