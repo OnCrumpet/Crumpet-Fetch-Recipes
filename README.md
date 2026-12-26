@@ -1,0 +1,1 @@
+The lists Crumpet Fetch reads, put together from the recipes on main at f276acfc39b31d934ece470c2cc7535a9b35a804: index-v2.json from 0.10.2 on, index.json before; and tested.json, from the tests. Do not edit them here.
