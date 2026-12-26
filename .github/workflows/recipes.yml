@@ -37,10 +37,19 @@ jobs:
         with:
           persist-credentials: false
 
+      # By what people have been given, not by the commit before: a change refused once
+      # is refused again after the next commit.
+      - name: No test that is out is changed
+        run: |
+          git fetch -q --depth 1 origin published
+          python3 scripts/tests.py tests --since FETCH_HEAD
+
       # A misnamed file, two copies of a recipe for one version, or a range that
       # cannot be read stops here, before anything is built or published.
       - name: Put the lists together
-        run: python3 scripts/lists.py recipes "$RUNNER_TEMP/lists"
+        run: |
+          python3 scripts/lists.py recipes "$RUNNER_TEMP/lists"
+          python3 scripts/tests.py tests "$RUNNER_TEMP/lists"
 
       # Each supported release of Crumpet Fetch reads the lists with its own code,
       # built from its tag: nothing one of them reads may be refused by it. Which
@@ -66,7 +75,9 @@ jobs:
 
       # Put together again from the same commit: nothing the reading job made is taken.
       - name: Put the lists together
-        run: python3 scripts/lists.py recipes "$RUNNER_TEMP/lists"
+        run: |
+          python3 scripts/lists.py recipes "$RUNNER_TEMP/lists"
+          python3 scripts/tests.py tests "$RUNNER_TEMP/lists"
 
       - name: Publish the list
         env:
@@ -75,9 +86,9 @@ jobs:
           work="$RUNNER_TEMP/published"
           mkdir -p "$work" && cd "$work"
           git init -q -b published
-          cp "$RUNNER_TEMP/lists/index.json" "$RUNNER_TEMP/lists/index-v2.json" .
-          printf '%s\n' "The lists Crumpet Fetch reads, put together from the recipes on main at $GITHUB_SHA: index-v2.json from 0.10.2 on, index.json before. Do not edit them here." > README.md
-          git add index.json index-v2.json README.md
+          cp "$RUNNER_TEMP/lists/index.json" "$RUNNER_TEMP/lists/index-v2.json" "$RUNNER_TEMP/lists/tested.json" .
+          printf '%s\n' "The lists Crumpet Fetch reads, put together from the recipes on main at $GITHUB_SHA: index-v2.json from 0.10.2 on, index.json before; and tested.json, from the tests. Do not edit them here." > README.md
+          git add index.json index-v2.json tested.json README.md
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
             commit -q -m "The recipes as of $GITHUB_SHA"
           # One commit, replaced each time: the branch is an output, not a history.

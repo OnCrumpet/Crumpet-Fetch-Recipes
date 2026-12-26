@@ -4,7 +4,11 @@
 # when any of them would refuse anything meant for it. CI runs it on every change;
 # run it before sending one:
 #
-#     python3 scripts/lists.py recipes lists && scripts/readers.sh lists
+#     python3 scripts/lists.py recipes lists && python3 scripts/tests.py tests lists &&
+#       scripts/readers.sh lists
+#
+# A Crumpet Fetch that knows the tests of apps (`crates/fetch/src/tested.rs`) reads those
+# too, from tests/ and as tested.json.
 #
 # What is supported is in Crumpet Fetch's docs/VERSIONING.md: the latest two minor
 # versions, every release of each, and main. Keep READERS to that: a new release of
@@ -38,6 +42,7 @@ for reader in $READERS; do
 done
 
 failed=0
+tests_read=""
 for reader in $READERS; do
   ref=${reader%%:*}
   kind=${reader##*:}
@@ -64,8 +69,20 @@ for reader in $READERS; do
       $run "$lists/index-v2.json" "$lists/index.json" $versions --before $before || failed=1
       ;;
   esac
+  if [ -f "$dir/crates/fetch/src/tested.rs" ]; then
+    tests_read=yes
+    cp "$here/readers/tested.rs" "$dir/crates/fetch/examples/published_tests.rs"
+    # shellcheck disable=SC2086 # the command is words on purpose
+    cargo run --quiet --locked --manifest-path "$dir/Cargo.toml" -p crumpet-fetch --no-default-features \
+      --example published_tests -- "$here/../tests" "$lists/tested.json" || failed=1
+  fi
 done
 
+# A test that is out can only be withdrawn, so none goes out that nothing has read.
+if [ -z "$tests_read" ] && [ -n "$(ls "$here/../tests" 2>/dev/null)" ]; then
+  echo "There are tests of apps, and no Crumpet Fetch here that reads them." >&2
+  exit 1
+fi
 if [ "$failed" != 0 ]; then
   echo "A supported release would refuse something meant for it: see above." >&2
   exit 1

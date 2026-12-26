@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "id": "2026-12-25-flathub-org-videolan-vlc-linux-x64-fedora",
+  "app": "flathub:org.videolan.VLC",
+  "name": "VLC",
+  "version": "3.0.24",
+  "device": "linux-x64-fedora",
+  "system": "Fedora Linux 45",
+  "machine": "virtual",
+  "by": "ai",
+  "date": "2026-12-25",
+  "result": "works"
+}

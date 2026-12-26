@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "id": "2026-12-25-flathub-org-gimp-gimp-linux-x64-fedora",
+  "app": "flathub:org.gimp.GIMP",
+  "name": "GNU Image Manipulation Program",
+  "version": "3.2.8",
+  "device": "linux-x64-fedora",
+  "system": "Fedora Linux 45",
+  "machine": "virtual",
+  "by": "ai",
+  "date": "2026-12-25",
+  "result": "works"
+}

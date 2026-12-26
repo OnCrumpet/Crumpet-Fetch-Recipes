@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "id": "2026-12-25-flathub-org-libreoffice-libreoffice-linux-x64-fedora",
+  "app": "flathub:org.libreoffice.LibreOffice",
+  "name": "LibreOffice",
+  "version": "26.8.4.1",
+  "device": "linux-x64-fedora",
+  "system": "Fedora Linux 45",
+  "machine": "virtual",
+  "by": "ai",
+  "date": "2026-12-25",
+  "result": "works"
+}

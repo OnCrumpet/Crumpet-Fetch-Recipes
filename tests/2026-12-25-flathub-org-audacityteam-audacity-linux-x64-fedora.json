@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "id": "2026-12-25-flathub-org-audacityteam-audacity-linux-x64-fedora",
+  "app": "flathub:org.audacityteam.Audacity",
+  "name": "Audacity",
+  "version": "4.0.2",
+  "device": "linux-x64-fedora",
+  "system": "Fedora Linux 45",
+  "machine": "virtual",
+  "by": "ai",
+  "date": "2026-12-25",
+  "result": "works"
+}

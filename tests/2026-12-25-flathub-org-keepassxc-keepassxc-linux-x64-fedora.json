@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "id": "2026-12-25-flathub-org-keepassxc-keepassxc-linux-x64-fedora",
+  "app": "flathub:org.keepassxc.KeePassXC",
+  "name": "KeePassXC",
+  "version": "2.8.0",
+  "device": "linux-x64-fedora",
+  "system": "Fedora Linux 45",
+  "machine": "virtual",
+  "by": "ai",
+  "date": "2026-12-25",
+  "result": "works"
+}
