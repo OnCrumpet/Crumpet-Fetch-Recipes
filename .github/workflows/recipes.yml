@@ -50,6 +50,7 @@ jobs:
         run: |
           python3 scripts/lists.py recipes "$RUNNER_TEMP/lists"
           python3 scripts/tests.py tests "$RUNNER_TEMP/lists"
+          python3 scripts/reported.py reported-plugins.json "$RUNNER_TEMP/lists"
 
       # Each supported release of Crumpet Fetch reads the lists with its own code,
       # built from its tag: nothing one of them reads may be refused by it. Which
@@ -78,6 +79,7 @@ jobs:
         run: |
           python3 scripts/lists.py recipes "$RUNNER_TEMP/lists"
           python3 scripts/tests.py tests "$RUNNER_TEMP/lists"
+          python3 scripts/reported.py reported-plugins.json "$RUNNER_TEMP/lists"
 
       - name: Publish the list
         env:
@@ -86,9 +88,9 @@ jobs:
           work="$RUNNER_TEMP/published"
           mkdir -p "$work" && cd "$work"
           git init -q -b published
-          cp "$RUNNER_TEMP/lists/index.json" "$RUNNER_TEMP/lists/index-v2.json" "$RUNNER_TEMP/lists/tested.json" .
-          printf '%s\n' "The lists Crumpet Fetch reads, put together from the recipes on main at $GITHUB_SHA: index-v2.json from 0.10.2 on, index.json before; and tested.json, from the tests. Do not edit them here." > README.md
-          git add index.json index-v2.json tested.json README.md
+          cp "$RUNNER_TEMP/lists/index.json" "$RUNNER_TEMP/lists/index-v2.json" "$RUNNER_TEMP/lists/tested.json" "$RUNNER_TEMP/lists/reported-plugins.json" .
+          printf '%s\n' "The lists Crumpet Fetch reads, put together from the recipes on main at $GITHUB_SHA: index-v2.json from 0.10.2 on, index.json before; tested.json, from the tests; and reported-plugins.json, the plugins people were warned about. Do not edit them here." > README.md
+          git add index.json index-v2.json tested.json reported-plugins.json README.md
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
             commit -q -m "The recipes as of $GITHUB_SHA"
           # One commit, replaced each time: the branch is an output, not a history.
