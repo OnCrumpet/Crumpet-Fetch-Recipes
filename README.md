@@ -109,7 +109,23 @@ two files on the [`published`](../../tree/published) branch:
 Each release also carries the list as it stood that day, for a first start with no
 internet.
 
-Beside them lies `tested.json`, the tests below, put together by `scripts/tests.py`.
+Beside them lie `tested.json`, the tests below, put together by `scripts/tests.py`, and
+`reported-plugins.json`, checked by `scripts/reported.py`.
+
+## Reported plugins
+
+People share plugins for Crumpet Market from repositories of their own, and nobody checks them
+first. [`reported-plugins.json`](reported-plugins.json) names the ones that were reported and
+found to be `harmful`, to be somebody who only `pretends` to be another, or to share what they
+have no `rights` to:
+
+```json
+{ "format": 1, "plugins": [ { "id": "owner/repository", "why": "harmful" } ] }
+```
+
+Crumpet Market doesn't show or add those, and tells whoever has one already. `owner/*` stands
+for everything of that owner's. The list is empty until something is reported. To report a
+plugin, or to object to an entry, open an issue here.
 
 ## Tests of apps
 
