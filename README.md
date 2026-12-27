@@ -157,7 +157,7 @@ A test is done like this, and otherwise not written down:
    written down, and is kept like any other test.
 
 `crumpet-fetch tested check tests/*.json` says whether a file is in shape. (Both commands
-come with the first Crumpet Fetch after 0.11.0.)
+come with Crumpet Fetch 0.12.0.)
 
 - **A test is written once.** Once it is out, the checks refuse a change to it, and taking it away. One
   found to be wrong gets `"withdrawn"` with the reason, and then counts for nothing.
