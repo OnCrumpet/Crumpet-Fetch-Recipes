@@ -1,13 +1,13 @@
 # Crumpet Fetch recipes
 
-[Crumpet Store](https://github.com/OnCrumpet/Crumpet-Store) is an app store that only shows what
+[Crumpet Market](https://github.com/OnCrumpet/Crumpet-Market) is an app store that only shows what
 runs on the device. Some apps are on no store: their maker puts a download on a
-website and that is all. A **recipe** tells Crumpet Store how to get such an app, so that it
+website and that is all. A **recipe** tells Crumpet Market how to get such an app, so that it
 can be searched for, installed and updated like any other.
 
 This repository is where recipes are shared. Each is one small file in
-[`recipes/`](recipes). Every copy of Crumpet Store fetches the list published from here, so a recipe
-added or mended here reaches people without a new version of Crumpet Store.
+[`recipes/`](recipes). Every copy of Crumpet Market fetches the list published from here, so a recipe
+added or mended here reaches people without a new version of Crumpet Market.
 
 ## What a recipe is
 
@@ -73,14 +73,14 @@ The checks here follow every recipe against the real website on each pull reques
 - **The maker gives the app away or sells it there.** No cracked, repacked or
   modified builds, and nothing whose maker forbids fetching it this way.
 - **It adds something.** An app that publishes its files as releases on GitHub,
-  GitLab or Codeberg is found there already and needs no recipe. Where a store that Crumpet Store
+  GitLab or Codeberg is found there already and needs no recipe. Where a store that Crumpet Market
   reads has the app too, a recipe is still welcome when the maker's own package is
   what people ask for: the maker's `.deb` beside someone else's Flatpak, or an APK
   from the maker's website for phones without Google Play.
 - **One recipe, one app, one version.** Where an app's phone and computer versions
   are numbered apart, each gets a recipe (`vivaldi`, `vivaldi-android`).
 - **The summary is one plain sentence** saying what the app is for, without praise.
-- **A checksum where the maker publishes one.** Crumpet Store then refuses a download that
+- **A checksum where the maker publishes one.** Crumpet Market then refuses a download that
   does not match.
 - **A software source is said.** A maker's package that sets up the maker's own
   software source when it is installed (Chrome's adds `dl.google.com`) says so with
