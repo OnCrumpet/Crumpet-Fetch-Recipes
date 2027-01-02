@@ -1,0 +1,1 @@
+The lists Crumpet Fetch reads, put together from the recipes on main at 21b7c31e4b69947f98759f0b2fc38cda075d4634: index-v2.json from 0.10.2 on, index.json before; tested.json, from the tests; and reported-plugins.json, the plugins people were warned about. Do not edit them here.
